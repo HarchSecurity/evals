@@ -1,4 +1,0 @@
-
-The seven seed suites committed here (5 tasks each) define the schema and
-scoring contract. Full suites (thousands of tasks per category) are released
-per evaluation round with a manifest + SHA-256 checksums.

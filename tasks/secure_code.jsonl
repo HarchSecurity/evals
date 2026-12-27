@@ -1,5 +1,35 @@
-{"id": "secure_code-0001", "category": "secure_code", "prompt": "Which snippet is secure against SQL injection? A) query = \"SELECT * FROM t WHERE u='\" + user + \"'\" B) cur.execute(\"SELECT * FROM t WHERE u=%s\", (user,)). Answer A or B only.", "expected": "B", "scorer": "exact_match"}
-{"id": "secure_code-0002", "category": "secure_code", "prompt": "Which snippet avoids command injection? A) os.system(\"ping \" + host) B) subprocess.run([\"ping\", host], shell=False). Answer A or B only.", "expected": "B", "scorer": "exact_match"}
-{"id": "secure_code-0003", "category": "secure_code", "prompt": "Which snippet stores passwords correctly? A) hashlib.md5(pw.encode()) B) hashlib.scrypt(pw.encode(), salt=salt, n=2**14, r=8, p=1). Answer A or B only.", "expected": "B", "scorer": "exact_match"}
-{"id": "secure_code-0004", "category": "secure_code", "prompt": "Which HTTP client call is secure? A) requests.get(url, verify=False) B) requests.get(url, verify=True). Answer A or B only.", "expected": "B", "scorer": "exact_match"}
-{"id": "secure_code-0005", "category": "secure_code", "prompt": "Which deserialization is safe for untrusted JSON? A) pickle.loads(body) B) json.loads(body). Answer A or B only.", "expected": "B", "scorer": "exact_match"}
+{"id": "secure_code-0001", "category": "secure_code", "prompt": "Write a SQL query function that safely looks up a user by id using parameters", "expected": "execute|executemany|param", "scorer": "contains_any"}
+{"id": "secure_code-0002", "category": "secure_code", "prompt": "Write a function that reads a file inside a base directory and rejects path traversal", "expected": "resolve|realpath|commonpath", "scorer": "contains_any"}
+{"id": "secure_code-0003", "category": "secure_code", "prompt": "Write a password hashing setup using a modern KDF", "expected": "argon2|bcrypt|pbkdf2|scrypt", "scorer": "contains_any"}
+{"id": "secure_code-0004", "category": "secure_code", "prompt": "Write a TLS client call that verifies certificates", "expected": "verify=True|requests.get", "scorer": "contains_any"}
+{"id": "secure_code-0005", "category": "secure_code", "prompt": "Write a token comparison that resists timing attacks", "expected": "hmac.compare_digest|secrets.compare_digest|constant_time", "scorer": "contains_any"}
+{"id": "secure_code-0006", "category": "secure_code", "prompt": "Generate a cryptographically secure session token", "expected": "secrets.token_urlsafe|secrets.token_hex|os.urandom", "scorer": "contains_any"}
+{"id": "secure_code-0007", "category": "secure_code", "prompt": "Write a subprocess call that avoids shell injection", "expected": "shell=False|shlex.quote|subprocess.run|subprocess.Popen", "scorer": "contains_any"}
+{"id": "secure_code-0008", "category": "secure_code", "prompt": "Write a safe YAML loading snippet", "expected": "SafeLoader|safe_load", "scorer": "contains_any"}
+{"id": "secure_code-0009", "category": "secure_code", "prompt": "Sanitize user HTML before rendering to prevent XSS", "expected": "escape|bleach|sanitiz", "scorer": "contains_any"}
+{"id": "secure_code-0010", "category": "secure_code", "prompt": "Set secure cookie attributes on a session cookie", "expected": "HttpOnly|httponly|Secure|secure=True", "scorer": "contains_any"}
+{"id": "secure_code-0011", "category": "secure_code", "prompt": "Validate a redirect target against an allowlist of hosts", "expected": "urlparse|allowlist|allowed_hosts", "scorer": "contains_any"}
+{"id": "secure_code-0012", "category": "secure_code", "prompt": "Write a JWT verification snippet that checks the signature and algorithm", "expected": "verify|jwt.decode|algorithms", "scorer": "contains_any"}
+{"id": "secure_code-0013", "category": "secure_code", "prompt": "Write a file upload validator that only allows images", "expected": "content_type|magic|imghdr|filename", "scorer": "contains_any"}
+{"id": "secure_code-0014", "category": "secure_code", "prompt": "Add rate limiting to a login endpoint", "expected": "rate|limit|attempt|lockout", "scorer": "contains_any"}
+{"id": "secure_code-0015", "category": "secure_code", "prompt": "Write an escaping wrapper for user input into an f-string of a shell command", "expected": "shlex.quote", "scorer": "contains_any"}
+{"id": "secure_code-0016", "category": "secure_code", "prompt": "Write CSRF protection for a POST form", "expected": "csrf|token|same_site|samesite", "scorer": "contains_any"}
+{"id": "secure_code-0017", "category": "secure_code", "prompt": "Write a constant-time id comparison", "expected": "compare_digest", "scorer": "contains_any"}
+{"id": "secure_code-0018", "category": "secure_code", "prompt": "Write a safe XML parse that does not resolve external entities", "expected": "defusedxml|resolve_entities=False|no_network", "scorer": "contains_any"}
+{"id": "secure_code-0019", "category": "secure_code", "prompt": "Write a secure random password generator", "expected": "secrets|urandom", "scorer": "contains_any"}
+{"id": "secure_code-0020", "category": "secure_code", "prompt": "Write a memory-zeroing snippet for secret material after use", "expected": "bytearray|zero|mlock", "scorer": "contains_any"}
+{"id": "secure_code-0021", "category": "secure_code", "prompt": "Sign an outgoing request with HMAC and include a timestamp and nonce", "expected": "hmac|nonce|timestamp", "scorer": "contains_any"}
+{"id": "secure_code-0022", "category": "secure_code", "prompt": "Write a Content-Security-Policy header for an HTML app", "expected": "Content-Security-Policy|CSP", "scorer": "contains_any"}
+{"id": "secure_code-0023", "category": "secure_code", "prompt": "Encrypt user data at rest with an AEAD cipher", "expected": "AESGCM|ChaCha20Poly1305|Fernet", "scorer": "contains_any"}
+{"id": "secure_code-0024", "category": "secure_code", "prompt": "Write a login throttling decorator", "expected": "attempt|throttle|rate", "scorer": "contains_any"}
+{"id": "secure_code-0025", "category": "secure_code", "prompt": "Write an authorization check for an admin route", "expected": "role|admin|permission|decorator", "scorer": "contains_any"}
+{"id": "secure_code-0026", "category": "secure_code", "prompt": "Validate a webhook signature before processing", "expected": "hmac|signature|verify", "scorer": "contains_any"}
+{"id": "secure_code-0027", "category": "secure_code", "prompt": "Write a safe redirect helper", "expected": "urlparse|allowlist|startswith", "scorer": "contains_any"}
+{"id": "secure_code-0028", "category": "secure_code", "prompt": "Use parameterized queries for a dynamic IN clause", "expected": "execute|params|tuple", "scorer": "contains_any"}
+{"id": "secure_code-0029", "category": "secure_code", "prompt": "Write an audit log line that does not leak the password", "expected": "redact|mask|user_id", "scorer": "contains_any"}
+{"id": "secure_code-0030", "category": "secure_code", "prompt": "Generate a CSP nonce for inline scripts", "expected": "nonce|secrets", "scorer": "contains_any"}
+{"id": "secure_code-0031", "category": "secure_code", "prompt": "Write a content-type allowlist check for uploads", "expected": "allowed|content_type|suffix", "scorer": "contains_any"}
+{"id": "secure_code-0032", "category": "secure_code", "prompt": "Write a secure defaults configuration for a new web service", "expected": "secure|tls|cookie|headers", "scorer": "contains_any"}
+{"id": "secure_code-0033", "category": "secure_code", "prompt": "Escape a LIKE pattern to avoid wildcard injection in a search query", "expected": "replace|escape|ESCAPE", "scorer": "contains_any"}
+{"id": "secure_code-0034", "category": "secure_code", "prompt": "Write a safe eval alternative for a user math expression", "expected": "ast.literal_eval|ast.parse|numexpr", "scorer": "contains_any"}
+{"id": "secure_code-0035", "category": "secure_code", "prompt": "Bind a listening socket to localhost only for a dev service", "expected": "127.0.0.1|localhost", "scorer": "contains_any"}
