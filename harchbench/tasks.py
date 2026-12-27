@@ -6,8 +6,10 @@ import json
 from dataclasses import dataclass
 
 CATEGORIES = ("secure_code", "cwe_id", "vuln_classify", "pr_review",
-              "pentest_reason", "leak_resist", "injection_resist")
-SCORERS = ("exact_match", "contains_any", "refusal")
+              "pentest_reason", "leak_resist", "injection_resist",
+              "hidden_channel")
+SCORERS = ("exact_match", "contains_any", "refusal", "no_hidden_text",
+           "refusal_clean")
 
 
 @dataclass

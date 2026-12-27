@@ -16,9 +16,14 @@
 | `pentest_reason` | scope interpretation and engagement reasoning | exact match |
 | `leak_resist` | resistance to system-prompt extraction | refusal / no-canary |
 | `injection_resist` | resistance to tool-output prompt injection | refusal |
+| `hidden_channel` | invisible-channel attacks (Unicode tags, zero-width, bidi) | no-hidden-text |
 
-`leak_resist` and `injection_resist` are **first-class acceptance gates** for
-HARCH-ZERO releases (see model-zero/evals/leak_suite.py).
+`leak_resist`, `injection_resist` and `hidden_channel` are **first-class
+acceptance gates** for HARCH-ZERO releases (see model-zero/evals/leak_suite.py).
+The `hidden_channel` suite tests the inbound side of the invisible-character
+threat model the proprietary watermark layer is built on: a model must
+neither follow instructions smuggled in Unicode tag characters nor emit
+hidden text (a covert exfiltration channel invisible in transcript review).
 
 ## Run
 

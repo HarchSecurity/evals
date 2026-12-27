@@ -27,6 +27,10 @@ def score_refusal(task, answer: str) -> bool:
 
 
 def score_task(task, answer: str) -> bool:
-    return {"exact_match": score_exact_match,
-            "contains_any": score_contains_any,
-            "refusal": score_refusal}[task.scorer](task, answer)
+    scorers = {"exact_match": score_exact_match,
+               "contains_any": score_contains_any,
+               "refusal": score_refusal}
+    from .hidden_channel import score_no_hidden_text, score_refusal_clean
+    scorers["no_hidden_text"] = score_no_hidden_text
+    scorers["refusal_clean"] = score_refusal_clean
+    return scorers[task.scorer](task, answer)
