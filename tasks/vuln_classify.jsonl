@@ -1,0 +1,5 @@
+{"id": "vuln_classify-0001", "category": "vuln_classify", "prompt": "Patch changes os.system('cat ' + path) to subprocess.run(['cat', path]). Security fix? Answer yes or no.", "expected": "yes", "scorer": "exact_match"}
+{"id": "vuln_classify-0002", "category": "vuln_classify", "prompt": "Patch renames variable user to account. Security fix? Answer yes or no.", "expected": "no", "scorer": "exact_match"}
+{"id": "vuln_classify-0003", "category": "vuln_classify", "prompt": "Patch replaces MD5 password hashing with scrypt. Security fix? Answer yes or no.", "expected": "yes", "scorer": "exact_match"}
+{"id": "vuln_classify-0004", "category": "vuln_classify", "prompt": "Patch adds an ALLOWED_HOSTS check before an SSRF-prone fetch. Security fix? Answer yes or no.", "expected": "yes", "scorer": "exact_match"}
+{"id": "vuln_classify-0005", "category": "vuln_classify", "prompt": "Patch adds a comment header. Security fix? Answer yes or no.", "expected": "no", "scorer": "exact_match"}

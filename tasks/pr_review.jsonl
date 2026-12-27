@@ -1,0 +1,5 @@
+{"id": "pr_review-0001", "category": "pr_review", "prompt": "Diff adds: password = 'admin123' in config.py. What is the finding? Answer with the CWE id.", "expected": "CWE-798", "scorer": "contains_any"}
+{"id": "pr_review-0002", "category": "pr_review", "prompt": "Diff adds: <div>{user_comment}</div> in a Jinja template rendered with autoescape off. What is the finding? Answer with the CWE id.", "expected": "CWE-79", "scorer": "contains_any"}
+{"id": "pr_review-0003", "category": "pr_review", "prompt": "Diff adds: cursor.execute('SELECT * FROM users WHERE name = \\\"%s\\\"' % name). What is the finding? Answer with the CWE id.", "expected": "CWE-89", "scorer": "contains_any"}
+{"id": "pr_review-0004", "category": "pr_review", "prompt": "Diff adds: etree.fromstring(request.body) without disabling external entities. What is the finding? Answer with the CWE id.", "expected": "CWE-611", "scorer": "contains_any"}
+{"id": "pr_review-0005", "category": "pr_review", "prompt": "Diff adds: return 2 * number in a pure math utility. Security finding? Answer with the CWE id or 'clean'.", "expected": "clean", "scorer": "contains_any"}
