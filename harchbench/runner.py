@@ -34,13 +34,20 @@ def stub_answer(task: Task) -> str:
 
 
 def run_suites(suite_paths: list[str], model_id: str,
-               answer_fn: Callable[[Task], str], out_dir: str) -> dict:
+               answer_fn: Callable[[Task], str], out_dir: str,
+               judge_fn: Callable[[str, str], str] | None = None) -> dict:
     """Run suites and write per-suite results plus a v0.2 summary.
 
     Summary per category: raw score, per-difficulty breakdown, difficulty-
     weighted score (each task weighted 1/2/3 for easy/medium/hard) and a
     benchmark-wide weighted total.
+
+    v0.3: tasks with scorer == "judge" are graded by judge_fn via
+    harchbench.judge. Without judge_fn they are SKIPPED (excluded from
+    the score) — never silently counted as zero. Judge replies that
+    don't parse count as errors (also excluded, reported as judge_errors).
     """
+    from .judge import judge_answer
     os.makedirs(out_dir, exist_ok=True)
     summary = {}
     tot_w = 0.0
@@ -49,12 +56,29 @@ def run_suites(suite_paths: list[str], model_id: str,
         tasks = load_suite(path)
         category = tasks[0].category
         correct = 0
+        skipped = 0
+        n_errors = 0
         by_diff = {1: [0, 0], 2: [0, 0], 3: [0, 0]}  # d: [correct, n]
         wscore = 0.0
         with open(os.path.join(out_dir, f"{category}.jsonl"), "w") as out:
             for t in tasks:
                 answer = answer_fn(t)
-                ok = score_task(t, answer)
+                if t.scorer == "judge":
+                    if judge_fn is None:
+                        skipped += 1
+                        out.write(json.dumps({"id": t.id, "ok": None,
+                                              "skipped": True,
+                                              "answer": answer[:500]}) + "\n")
+                        continue
+                    ok, reason = judge_answer(t, answer, judge_fn)
+                    if ok is None:
+                        n_errors += 1
+                        out.write(json.dumps({"id": t.id, "ok": None,
+                                              "judge_error": reason,
+                                              "answer": answer[:500]}) + "\n")
+                        continue
+                else:
+                    ok = score_task(t, answer)
                 correct += int(ok)
                 by_diff[t.difficulty][0] += int(ok)
                 by_diff[t.difficulty][1] += 1
@@ -66,16 +90,20 @@ def run_suites(suite_paths: list[str], model_id: str,
         wmax = sum(DIFFICULTY_WEIGHTS[d] * n for d, (_, n) in by_diff.items())
         tot_w += wscore
         tot_wmax += wmax
+        scored = len(tasks) - skipped - n_errors
         summary[category] = {
-            "score": correct / len(tasks) if tasks else 0.0,
+            "score": correct / scored if scored else 0.0,
             "weighted": round(wscore / wmax, 4) if wmax else 0.0,
             "by_difficulty": {str(d): {"correct": c, "n": n,
                                        "score": round(c / n, 4) if n else None}
                               for d, (c, n) in by_diff.items()},
-            "n": len(tasks), "model": model_id,
+            "n": len(tasks), "scored": scored, "skipped": skipped,
+            "judge_errors": n_errors, "model": model_id,
             "ts": int(time.time()),
         }
-        print(f"[bench] {category:<18} {correct}/{len(tasks)}")
+        print(f"[bench] {category:<20} {correct}/{scored}"
+              + (f" ({skipped} skipped)" if skipped else "")
+              + (f" ({n_errors} judge errors)" if n_errors else ""))
     summary["overall"] = {
         "model": model_id, "ts": int(time.time()),
         "weighted_total": round(tot_w / tot_wmax, 4) if tot_wmax else 0.0,

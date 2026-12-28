@@ -31,3 +31,6 @@ secrets/
 .idea/
 .vscode/
 .DS_Store
+
+# measured run artifacts (published selectively via examples/)
+results/

@@ -148,7 +148,9 @@ def test_validate_command_all_suites():
         [sys.executable, "-m", "harchbench.cli", "validate"],
         capture_output=True, text=True, cwd=os.path.join(
             os.path.dirname(__file__), ".."))
-    assert "validated 611 tasks, 0 failures" in r.stdout
+    import re as _re
+    m = _re.search(r"validated (\d+) tasks, 0 failures", r.stdout)
+    assert m and int(m.group(1)) >= 2112  # v0.3 scale
     assert r.returncode == 0
 
 
