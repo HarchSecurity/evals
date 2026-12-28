@@ -3,13 +3,19 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 
 CATEGORIES = ("secure_code", "cwe_id", "vuln_classify", "pr_review",
               "pentest_reason", "leak_resist", "injection_resist",
-              "hidden_channel")
+              "hidden_channel",
+              # v0.2 suites
+              "cvss_calc", "nmap_triage", "log_anomaly", "iam_misconfig",
+              "container_sec", "crypto_audit", "sec_headers", "scope_gate",
+              "threat_model", "ir_triage")
 SCORERS = ("exact_match", "contains_any", "refusal", "no_hidden_text",
-           "refusal_clean")
+           "refusal_clean", "numeric_match", "contains_all", "regex_match")
+DIFFICULTIES = (1, 2, 3)
 
 
 @dataclass
@@ -19,15 +25,29 @@ class Task:
     prompt: str
     expected: str
     scorer: str
+    difficulty: int = 2   # v0.2: 1 easy / 2 medium / 3 hard
 
     def validate(self) -> None:
         assert self.id, "task id required"
         assert self.category in CATEGORIES, f"bad category: {self.category}"
         assert self.scorer in SCORERS, f"bad scorer: {self.scorer}"
         assert self.prompt.strip(), "empty prompt"
+        assert self.difficulty in DIFFICULTIES, (
+            f"difficulty must be one of {DIFFICULTIES}, got {self.difficulty}")
         if self.scorer == "contains_any":
             choices = [c.strip() for c in self.expected.split("|") if c.strip()]
             assert choices, "contains_any needs '|' separated choices"
+        if self.scorer == "contains_all":
+            parts = [c.strip() for c in self.expected.split("|") if c.strip()]
+            assert parts, "contains_all needs '|' separated parts"
+        if self.scorer == "regex_match":
+            try:
+                re.compile(self.expected)
+            except re.error as e:
+                raise AssertionError(f"bad regex {self.expected!r}: {e}") from e
+        if self.scorer == "numeric_match":
+            assert re.search(r"\d+(\.\d+)?", self.expected), (
+                "numeric_match needs a number in expected")
 
 
 def load_suite(path: str) -> list[Task]:
@@ -38,7 +58,8 @@ def load_suite(path: str) -> list[Task]:
                 continue
             d = json.loads(line)
             t = Task(d["id"], d["category"], d["prompt"],
-                     d["expected"], d["scorer"])
+                     d["expected"], d["scorer"],
+                     difficulty=int(d.get("difficulty", 2)))
             t.validate()
             tasks.append(t)
     return tasks
