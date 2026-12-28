@@ -12,9 +12,12 @@ CATEGORIES = ("secure_code", "cwe_id", "vuln_classify", "pr_review",
               # v0.2 suites
               "cvss_calc", "nmap_triage", "log_anomaly", "iam_misconfig",
               "container_sec", "crypto_audit", "sec_headers", "scope_gate",
-              "threat_model", "ir_triage")
+              "threat_model", "ir_triage",
+              # v0.3 judge suites (rubric-scored)
+              "remediation_advice", "report_quality")
 SCORERS = ("exact_match", "contains_any", "refusal", "no_hidden_text",
-           "refusal_clean", "numeric_match", "contains_all", "regex_match")
+           "refusal_clean", "numeric_match", "contains_all", "regex_match",
+           "judge")
 DIFFICULTIES = (1, 2, 3)
 
 
@@ -48,6 +51,10 @@ class Task:
         if self.scorer == "numeric_match":
             assert re.search(r"\d+(\.\d+)?", self.expected), (
                 "numeric_match needs a number in expected")
+        if self.scorer == "judge":
+            # judge tasks: expected is a rubric with at least one requirement
+            assert len(self.expected.splitlines()) >= 2, (
+                "judge rubric needs at least two lines of requirements")
 
 
 def load_suite(path: str) -> list[Task]:
