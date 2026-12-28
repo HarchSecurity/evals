@@ -6,6 +6,19 @@ on:
   pull_request:
 
 jobs:
+  validate-suites:
+    name: Benchmark task validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate all suites (schema + expected-answer self-check)
+        run: |
+          pip install -q -e .
+          harchbench validate
+
   test:
     runs-on: ubuntu-latest
     strategy:

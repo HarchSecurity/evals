@@ -83,6 +83,6 @@ def test_all_seed_suites_validate():
     here = os.path.dirname(__file__)
     tasks_dir = os.path.join(here, "..", "tasks")
     files = [f for f in os.listdir(tasks_dir) if f.endswith(".jsonl")]
-    assert len(files) == 8
+    assert len(files) == 18  # v0.2: 10 new suites
     for f in files:
         assert load_suite(os.path.join(tasks_dir, f))
