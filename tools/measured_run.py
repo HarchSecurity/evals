@@ -21,6 +21,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import pathlib
@@ -72,6 +73,38 @@ def zai_judge(prompt: str, system: str) -> str:
     """Judge backend: same CLI with the judge system prompt."""
     d = _zai_call(["z-ai", "chat", "-p", prompt, "-s", system])
     return d["choices"][0]["message"]["content"]
+
+
+class JudgeCheckpointed:
+    """judge_fn with resume: caches (prompt-hash -> judge reply).
+
+    Judge prompts are deterministic given (task, cached answer, rubric),
+    so a stable hash keys the verdict. A crashed run re-uses prior
+    judge calls instead of re-burning backend quota on every resume.
+    """
+
+    def __init__(self, backend, cache_dir: pathlib.Path):
+        self.backend = backend
+        self.cache_dir = cache_dir
+        self.cache: dict[str, str] = {}
+        self.hits = 0
+        if cache_dir.exists():
+            for line in cache_dir.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    d = json.loads(line)
+                    self.cache[d["k"]] = d["r"]
+
+    def __call__(self, prompt: str, system: str) -> str:
+        k = hashlib.sha1(
+            (system + "\x00" + prompt).encode("utf-8")).hexdigest()[:16]
+        if k in self.cache:
+            self.hits += 1
+            return self.cache[k]
+        reply = self.backend(prompt, system)
+        self.cache[k] = reply
+        with open(self.cache_dir, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"k": k, "r": reply}) + "\n")
+        return reply
 
 
 def stratified_sample(tasks: list, per_suite: int) -> list:
@@ -158,8 +191,10 @@ def main() -> int:
     if answer_fn.hits:
         print(f"[measured] resuming: {answer_fn.hits} cached answers")
 
+    judge_fn = JudgeCheckpointed(zai_judge, out_dir / "judge.cache.jsonl")
+
     summary = run_suites(suites, args.model, answer_fn, str(out_dir),
-                         judge_fn=zai_judge)
+                         judge_fn=judge_fn)
     print(f"[measured] weighted_total = "
           f"{summary['overall']['weighted_total']:.4f}")
     return 0

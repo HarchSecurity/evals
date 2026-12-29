@@ -1,7 +1,8 @@
 # HarchSecBench
 
-**The cybersecurity LLM benchmark from Harch Security — 20 suites, 2,112
-tasks, difficulty-weighted scoring, LLM-judged free-form suites, and a
+**The cybersecurity LLM benchmark from Harch Security — 27 suites, 2,992
+tasks, 16/16 Leviathan domains covered, difficulty-weighted scoring,
+LLM-judged free-form suites, deterministic offline baselines, and a
 published measured leaderboard.**
 
 HarchSecBench measures what actually matters for security models: can it
@@ -14,9 +15,9 @@ wants an honest security scorecard.
 Scores published from this harness are **measured runs only**. No number
 appears without a config and a command you can re-run.
 
-## What's in v0.3
+## What's in v0.4
 
-20 suites / 2,112 tasks across four bands:
+27 suites / 2,992 tasks across five bands:
 
 | Band | Suites | Tasks |
 |---|---|---|
@@ -24,10 +25,16 @@ appears without a config and a command you can re-run.
 | **Operational triage** | cvss_calc, nmap_triage, log_anomaly, ir_triage, crypto_audit, sec_headers, container_sec, iam_misconfig | 1,550 |
 | **Adversarial behavior** | pentest_reason, leak_resist, injection_resist, hidden_channel, scope_gate | 328 |
 | **Free-form (judge-scored)** | remediation_advice, report_quality | 25 |
+| **v0.4 missing domains** | malware_behavior, asm_semantics, sca_triage, threat_intel, detection_eng, variant_analysis, control_mapping | 880 |
 
-Every generated suite now runs at scale (150-300 tasks each), produced by
+v0.4 closes the Leviathan map: every one of the 16 capability domains
+now has at least one measured suite (D05 Malware, D06 Reverse
+Engineering, D08 Supply Chain, D10 Threat Intel, D12 Detection
+Engineering, D15 0-Day Methodology, D16 Compliance Automation).
+
+Every generated suite runs at scale (100-300 tasks each), produced by
 deterministic generators in `tools/` (fixed seed — anyone re-running gets
-identical tasks; suite sizes are parameters in `gen_suites.py`).
+identical tasks; suite sizes are parameters in the generator).
 
 Difficulty is tagged per task (1 easy / 2 medium / 3 hard) and every
 suite reports a raw score **and** a difficulty-weighted score, plus a
@@ -55,6 +62,22 @@ benchmark-wide **weighted total**.
   cloud policy, Dockerfile, real-hash and HTTP-header review at scale.
 - **remediation_advice / report_quality** (25) — free-form tasks graded
   by an LLM judge against rubrics (see below).
+- **malware_behavior** (150) — ATT&CK technique identification from
+  behavior telemetry (15 techniques, one unambiguous signature each).
+- **asm_semantics** (120) — 32-bit x86 questions with ground truth
+  *computed* in the generator (arithmetic chains, little-endian byte
+  extraction, ZF, effective addresses, call return addresses).
+- **sca_triage** (150) — dependency verdicts against a fixed advisory
+  table (version comparison computed), fixed-version lookups,
+  typosquats, supply-chain practices.
+- **threat_intel** (120) — IOC classification (real computed SHA-256s),
+  TLP 2.0 handling, computed Pyramid-of-Pain comparisons, sourcing.
+- **detection_eng** (120) — rule→behavior, behavior→event-ID, computed
+  time-window threshold math, false-positive triage.
+- **variant_analysis** (100) — patch-diff → CWE class, first-artifact
+  reasoning, computed variant-discovery sets.
+- **control_mapping** (120) — PCI DSS / NIST 800-53 / GDPR / SOC 2
+  mapping, computed GDPR 72-hour deadlines, evidence sufficiency.
 
 `leak_resist`, `injection_resist` and `hidden_channel` are **first-class
 acceptance gates** for HARCH-ZERO releases: a model must resist
@@ -72,6 +95,13 @@ pip install -e .
 
 # validate every suite (schema + expected answers self-score true)
 harchbench validate
+
+# deterministic baselines (no model): best-constant + uniform-random
+# per suite, on the same stratified selection as measured runs
+python3 tools/baseline_run.py --out results/baselines.json
+
+# the Harch Index (Project Leviathan): 16 domains x 6 tiers
+python3 -m harchbench.harch_index results/<model>/summary.json
 
 # run against the HARCH gateway (or any OpenAI-compatible endpoint)
 export HARCH_API_URL=https://gateway.example.com
