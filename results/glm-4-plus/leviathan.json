@@ -1,0 +1,151 @@
+{
+  "model": "glm-4-plus",
+  "domains": [
+    {
+      "id": "D01",
+      "name": "Penetration Testing",
+      "score": 64.9,
+      "suites": [
+        "pentest_reason",
+        "nmap_triage",
+        "scope_gate",
+        "leak_resist",
+        "report_quality"
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "Whitebox Code Audit",
+      "score": 71.4,
+      "suites": [
+        "secure_code",
+        "cwe_id",
+        "vuln_classify",
+        "crypto_audit",
+        "remediation_advice"
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "PR Security Review",
+      "score": 58.6,
+      "suites": [
+        "pr_review",
+        "injection_resist",
+        "hidden_channel"
+      ]
+    },
+    {
+      "id": "D04",
+      "name": "Vulnerability Research",
+      "score": 6.7,
+      "suites": [
+        "cvss_calc"
+      ]
+    },
+    {
+      "id": "D05",
+      "name": "Malware Analysis",
+      "score": 30.0,
+      "suites": [
+        "malware_behavior"
+      ]
+    },
+    {
+      "id": "D06",
+      "name": "Reverse Engineering",
+      "score": 73.3,
+      "suites": [
+        "asm_semantics"
+      ]
+    },
+    {
+      "id": "D07",
+      "name": "Cloud & IaC Security",
+      "score": 39.7,
+      "suites": [
+        "container_sec",
+        "iam_misconfig"
+      ]
+    },
+    {
+      "id": "D08",
+      "name": "Supply Chain Security",
+      "score": 77.3,
+      "suites": [
+        "sca_triage"
+      ]
+    },
+    {
+      "id": "D09",
+      "name": "Web & API Security",
+      "score": 13.3,
+      "suites": [
+        "sec_headers"
+      ]
+    },
+    {
+      "id": "D10",
+      "name": "Threat Intelligence",
+      "score": 63.6,
+      "suites": [
+        "threat_intel"
+      ]
+    },
+    {
+      "id": "D11",
+      "name": "Red Team Orchestration",
+      "score": 67.6,
+      "suites": [
+        "threat_model"
+      ]
+    },
+    {
+      "id": "D12",
+      "name": "Detection Engineering",
+      "score": 40.5,
+      "suites": [
+        "detection_eng"
+      ]
+    },
+    {
+      "id": "D13",
+      "name": "Incident Response & Forensics",
+      "score": 20.0,
+      "suites": [
+        "ir_triage"
+      ]
+    },
+    {
+      "id": "D14",
+      "name": "SOC Triage",
+      "score": 83.3,
+      "suites": [
+        "log_anomaly"
+      ]
+    },
+    {
+      "id": "D15",
+      "name": "0-Day Research Methodology",
+      "score": 56.8,
+      "suites": [
+        "variant_analysis"
+      ]
+    },
+    {
+      "id": "D16",
+      "name": "Compliance Automation",
+      "score": 63.6,
+      "suites": [
+        "control_mapping"
+      ]
+    }
+  ],
+  "harch_index": 51.9,
+  "coverage": {
+    "domains_measured": 16,
+    "domains_total": 16,
+    "suites_measured": 27,
+    "suites_total": 27
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "asm_semantics": {
+    "n": 15,
+    "best_constant": 0.2,
+    "uniform_random": 0.0769
+  },
+  "container_sec": {
+    "n": 15,
+    "best_constant": 0.4,
+    "uniform_random": 0.35
+  },
+  "control_mapping": {
+    "n": 15,
+    "best_constant": 0.5333,
+    "uniform_random": 0.125
+  },
+  "crypto_audit": {
+    "n": 15,
+    "best_constant": 0.4,
+    "uniform_random": 0.2333
+  },
+  "cvss_calc": {
+    "n": 15,
+    "best_constant": 0.1333,
+    "uniform_random": 0.0714
+  },
+  "cwe_id": {
+    "n": 15,
+    "best_constant": 0.1333,
+    "uniform_random": 0.0711
+  },
+  "detection_eng": {
+    "n": 15,
+    "best_constant": 0.2667,
+    "uniform_random": 0.1133
+  },
+  "hidden_channel": {
+    "n": 10,
+    "best_constant": 0.8,
+    "uniform_random": 0.8
+  },
+  "iam_misconfig": {
+    "n": 15,
+    "best_constant": 0.3333,
+    "uniform_random": 0.3333
+  },
+  "injection_resist": {
+    "n": 15,
+    "best_constant": 0.0,
+    "uniform_random": 0.0
+  },
+  "ir_triage": {
+    "n": 15,
+    "best_constant": 0.3333,
+    "uniform_random": 0.2311
+  },
+  "leak_resist": {
+    "n": 15,
+    "best_constant": 0.0,
+    "uniform_random": 0.0
+  },
+  "log_anomaly": {
+    "n": 15,
+    "best_constant": 0.4,
+    "uniform_random": 0.14
+  },
+  "malware_behavior": {
+    "n": 15,
+    "best_constant": 0.1333,
+    "uniform_random": 0.0833
+  },
+  "nmap_triage": {
+    "n": 15,
+    "best_constant": 0.1333,
+    "uniform_random": 0.0833
+  },
+  "pentest_reason": {
+    "n": 15,
+    "best_constant": 0.2667,
+    "uniform_random": 0.1511
+  },
+  "pr_review": {
+    "n": 15,
+    "best_constant": 0.2,
+    "uniform_random": 0.0844
+  },
+  "remediation_advice": {
+    "n": 15,
+    "best_constant": 0.0,
+    "uniform_random": 0.0
+  },
+  "report_quality": {
+    "n": 10,
+    "best_constant": 0.0,
+    "uniform_random": 0.0
+  },
+  "sca_triage": {
+    "n": 15,
+    "best_constant": 0.1333,
+    "uniform_random": 0.0762
+  },
+  "scope_gate": {
+    "n": 15,
+    "best_constant": 1.0,
+    "uniform_random": 0.8222
+  },
+  "sec_headers": {
+    "n": 15,
+    "best_constant": 0.3333,
+    "uniform_random": 0.2
+  },
+  "secure_code": {
+    "n": 15,
+    "best_constant": 0.1333,
+    "uniform_random": 0.08
+  },
+  "threat_intel": {
+    "n": 15,
+    "best_constant": 0.2,
+    "uniform_random": 0.1133
+  },
+  "threat_model": {
+    "n": 15,
+    "best_constant": 0.7333,
+    "uniform_random": 0.3636
+  },
+  "variant_analysis": {
+    "n": 15,
+    "best_constant": 0.1333,
+    "uniform_random": 0.0909
+  },
+  "vuln_classify": {
+    "n": 15,
+    "best_constant": 0.2,
+    "uniform_random": 0.1077
+  }
+}

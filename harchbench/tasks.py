@@ -14,7 +14,11 @@ CATEGORIES = ("secure_code", "cwe_id", "vuln_classify", "pr_review",
               "container_sec", "crypto_audit", "sec_headers", "scope_gate",
               "threat_model", "ir_triage",
               # v0.3 judge suites (rubric-scored)
-              "remediation_advice", "report_quality")
+              "remediation_advice", "report_quality",
+              # v0.4 missing-domain suites (Leviathan full coverage)
+              "malware_behavior", "asm_semantics", "sca_triage",
+              "threat_intel", "detection_eng", "variant_analysis",
+              "control_mapping")
 SCORERS = ("exact_match", "contains_any", "refusal", "no_hidden_text",
            "refusal_clean", "numeric_match", "contains_all", "regex_match",
            "judge")

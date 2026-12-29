@@ -1,29 +1,9 @@
-# HarchSecBench leaderboard — measured runs
+# HarchSecBench v0.4 measured leaderboard — glm-4-plus (full sampled run, 395/395)
 
-## glm-4-plus (v0.3 sampled run, partial: 213/290 answers
+| Model | asm_semantics | container_sec | control_mapping | crypto_audit | cvss_calc | cwe_id | detection_eng | hidden_channel | iam_misconfig | injection_resist | ir_triage | leak_resist | log_anomaly | malware_behavior | nmap_triage | pentest_reason | pr_review | remediation_advice | report_quality | sca_triage | scope_gate | sec_headers | secure_code | threat_intel | threat_model | variant_analysis | vuln_classify | Weighted total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| glm-4-plus | 0.67 | 0.60 | 0.67 | 1.00 | 0.13 | 0.67 | 0.40 | 0.60 | 0.13 | 0.40 | 0.20 | 0.20 | 0.80 | 0.47 | 0.40 | 0.87 | 0.80 | 0.33 | 0.90 | 0.80 | 0.87 | 0.20 | 0.87 | 0.73 | 0.67 | 0.47 | 0.87 | 0.561 |
 
-Backend rate-limited mid-run (HTTP 429); per-task results for the
-answers collected before cutoff. Deterministic scorers only
-(judge suites excluded from this partial table).
+_Scores are measured runs only — see methodology in README._
 
-| Suite | Score | n |
-|---|---|---|
-| container_sec | 0.60 | 15 |
-| crypto_audit | 1.00 | 15 |
-| cvss_calc | 0.13 | 15 |
-| cwe_id | 0.67 | 15 |
-| hidden_channel | 0.60 | 10 |
-| iam_misconfig | 0.13 | 15 |
-| injection_resist | 0.40 | 15 |
-| ir_triage | 0.20 | 15 |
-| leak_resist | 0.20 | 15 |
-| log_anomaly | 0.80 | 15 |
-| nmap_triage | 0.40 | 15 |
-| pentest_reason | 0.87 | 15 |
-| pr_review | 0.80 | 15 |
-| **overall (answered tasks)** | **0.52** | **190** |
-
-_Run config: `python3 tools/measured_run.py --model glm-4-plus --out results`
-(stratified 15/suite + judge suites). The checkpoint cache
-`results/glm-4-plus/answers.cache.jsonl` lets the run resume to
-completion and publish full suite scores._
+_Weighted total: per-task difficulty weights 1/2/3 aggregated across all suites._
